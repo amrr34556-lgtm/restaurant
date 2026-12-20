@@ -4,6 +4,7 @@ import {
   FolderTree,
   GitBranch,
   LayoutDashboard,
+  LayoutGrid,
   LogOut,
   Package,
   Percent,
@@ -97,16 +98,19 @@ export default async function DashboardLayout({
             <Percent className="h-4 w-4" />
             Pricing & Tax
           </Link>
+          <Link
+            href="/dashboard/tables"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <LayoutGrid className="h-4 w-4" />
+            Tables
+          </Link>
 
           <div className="pt-4 px-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               Upcoming Modules
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
-              <li className="flex items-center justify-between py-1">
-                <span>Dining Tables</span>
-                <Badge variant="secondary">Task 05</Badge>
-              </li>
               <li className="flex items-center justify-between py-1">
                 <span>POS & Orders</span>
                 <Badge variant="secondary">Task 06</Badge>
