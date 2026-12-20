@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import {
   Banknote,
+  Boxes,
   Building2,
+  ChefHat,
   FolderTree,
   GitBranch,
   LayoutDashboard,
@@ -81,6 +83,20 @@ export default async function DashboardLayout({
             Cash Register
           </Link>
           <Link
+            href="/dashboard/kds"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <ChefHat className="h-4 w-4" />
+            Kitchen Display
+          </Link>
+          <Link
+            href="/dashboard/inventory"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Boxes className="h-4 w-4" />
+            Inventory
+          </Link>
+          <Link
             href="/dashboard/settings"
             className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
           >
@@ -136,12 +152,8 @@ export default async function DashboardLayout({
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
               <li className="flex items-center justify-between py-1">
-                <span>Kitchen Display</span>
-                <Badge variant="secondary">Task 08</Badge>
-              </li>
-              <li className="flex items-center justify-between py-1">
-                <span>Inventory</span>
-                <Badge variant="secondary">Task 09</Badge>
+                <span>Recipes & Costing</span>
+                <Badge variant="secondary">Task 10</Badge>
               </li>
             </ul>
           </div>
