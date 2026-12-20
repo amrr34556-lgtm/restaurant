@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
+  Percent,
   Settings,
   ShieldCheck,
   Utensils,
@@ -89,6 +90,13 @@ export default async function DashboardLayout({
             <Utensils className="h-4 w-4" />
             Menus
           </Link>
+          <Link
+            href="/dashboard/pricing"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Percent className="h-4 w-4" />
+            Pricing & Tax
+          </Link>
 
           <div className="pt-4 px-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -96,8 +104,8 @@ export default async function DashboardLayout({
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
               <li className="flex items-center justify-between py-1">
-                <span>Variants & Pricing</span>
-                <Badge variant="secondary">Task 04</Badge>
+                <span>Dining Tables</span>
+                <Badge variant="secondary">Task 05</Badge>
               </li>
               <li className="flex items-center justify-between py-1">
                 <span>POS & Orders</span>
