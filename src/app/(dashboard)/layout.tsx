@@ -8,8 +8,10 @@ import {
   LogOut,
   Package,
   Percent,
+  ReceiptText,
   Settings,
   ShieldCheck,
+  ShoppingCart,
   Utensils,
   UtensilsCrossed,
 } from 'lucide-react';
@@ -55,6 +57,20 @@ export default async function DashboardLayout({
           >
             <LayoutDashboard className="h-4 w-4" />
             Overview
+          </Link>
+          <Link
+            href="/dashboard/pos"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-orange-700 bg-orange-50/70 hover:bg-orange-100"
+          >
+            <ShoppingCart className="h-4 w-4" />
+            POS Terminal
+          </Link>
+          <Link
+            href="/dashboard/orders"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <ReceiptText className="h-4 w-4" />
+            Orders
           </Link>
           <Link
             href="/dashboard/settings"
@@ -112,8 +128,8 @@ export default async function DashboardLayout({
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
               <li className="flex items-center justify-between py-1">
-                <span>POS & Orders</span>
-                <Badge variant="secondary">Task 06</Badge>
+                <span>Payments & Cash</span>
+                <Badge variant="secondary">Task 07</Badge>
               </li>
               <li className="flex items-center justify-between py-1">
                 <span>Kitchen Display</span>
