@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import {
   Building2,
+  GitBranch,
   LayoutDashboard,
   LogOut,
-  MapPin,
+  Settings,
   ShieldCheck,
   UtensilsCrossed,
 } from 'lucide-react';
 import { requireTenantContext } from '@/lib/auth/context';
 import { logoutAction } from '@/app/auth/actions';
+import { BranchSelector } from '@/components/branches/branch-selector';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
@@ -23,9 +25,18 @@ export default async function DashboardLayout({
     <div className="flex min-h-screen bg-slate-50">
       <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
         <div className="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-600 text-white">
-            <UtensilsCrossed className="h-5 w-5" />
-          </div>
+          {tenant.settings?.logo_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={tenant.settings.logo_url}
+              alt={`${tenant.organization.name} logo`}
+              className="h-9 w-9 rounded-lg border border-slate-200 object-contain bg-white"
+            />
+          ) : (
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-600 text-white">
+              <UtensilsCrossed className="h-5 w-5" />
+            </div>
+          )}
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-slate-900">RestoraX</p>
             <p className="truncate text-xs text-slate-500">{tenant.organization.name}</p>
@@ -35,10 +46,24 @@ export default async function DashboardLayout({
         <nav className="flex-1 space-y-1 p-3" aria-label="Primary navigation">
           <Link
             href="/dashboard"
-            className="flex items-center gap-2.5 rounded-lg bg-orange-50 px-3 py-2 text-sm font-medium text-orange-700"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
           >
             <LayoutDashboard className="h-4 w-4" />
             Overview
+          </Link>
+          <Link
+            href="/dashboard/settings"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Settings className="h-4 w-4" />
+            Restaurant Settings
+          </Link>
+          <Link
+            href="/dashboard/branches"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <GitBranch className="h-4 w-4" />
+            Branches
           </Link>
 
           <div className="pt-4 px-3">
@@ -46,10 +71,6 @@ export default async function DashboardLayout({
               Upcoming Modules
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
-              <li className="flex items-center justify-between py-1">
-                <span>Restaurant Setup</span>
-                <Badge variant="secondary">Task 02</Badge>
-              </li>
               <li className="flex items-center justify-between py-1">
                 <span>Catalog & Menu</span>
                 <Badge variant="secondary">Task 03</Badge>
@@ -98,19 +119,17 @@ export default async function DashboardLayout({
       </aside>
 
       <div className="flex flex-1 flex-col min-w-0">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+        <header className="flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <Building2 className="h-5 w-5 text-orange-600 shrink-0" />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-slate-900">
                 {tenant.organization.name}
               </p>
-              <p className="flex items-center gap-1.5 text-xs text-slate-500 truncate">
-                <MapPin className="h-3.5 w-3.5 shrink-0" />
-                {tenant.activeBranch
-                  ? `${tenant.activeBranch.name} (${tenant.activeBranch.code})`
-                  : 'No active branch'}
-              </p>
+              <BranchSelector
+                branches={tenant.branches}
+                activeBranchId={tenant.activeBranch?.id ?? null}
+              />
             </div>
           </div>
 
@@ -127,6 +146,20 @@ export default async function DashboardLayout({
             </form>
           </div>
         </header>
+
+        {!tenant.organization.onboarding_completed && (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900 sm:px-6">
+            <span>
+              Restaurant setup is incomplete (Step {tenant.organization.onboarding_step} of 12).
+            </span>
+            <Link
+              href="/onboarding"
+              className="font-semibold text-amber-900 underline hover:text-amber-700"
+            >
+              Resume Onboarding →
+            </Link>
+          </div>
+        )}
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>

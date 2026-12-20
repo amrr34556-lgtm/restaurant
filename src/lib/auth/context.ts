@@ -1,6 +1,9 @@
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/env';
+
+export const ACTIVE_BRANCH_COOKIE = 'restorax_active_branch';
 import type {
   BranchRecord,
   MembershipRecord,
@@ -84,15 +87,16 @@ export async function getTenantContext(): Promise<TenantContext | null> {
     supabase
       .from('organization_settings')
       .select(
-        'organization_id, currency_code, currency_symbol, timezone, country_code, language_code, date_format, tax_enabled, default_tax_rate, tax_inclusive, order_number_prefix, default_order_type, table_management_enabled, receipt_paper_width_mm',
+        'organization_id, currency_code, currency_symbol, timezone, country_code, language_code, date_format, tax_enabled, default_tax_rate, tax_inclusive, order_number_prefix, default_order_type, table_management_enabled, receipt_header, receipt_footer, receipt_paper_width_mm, logo_url, contact_email, contact_phone, address',
       )
       .eq('organization_id', activeMembership.organization_id)
       .maybeSingle<OrganizationSettingsRecord>(),
     supabase
       .from('branches')
-      .select('id, organization_id, name, code, city, country_code, timezone, is_primary, is_active')
+      .select(
+        'id, organization_id, name, code, address, city, country_code, phone, email, timezone, is_primary, is_active, operating_hours',
+      )
       .eq('organization_id', activeMembership.organization_id)
-      .eq('is_active', true)
       .order('is_primary', { ascending: false })
       .order('name', { ascending: true })
       .returns<BranchRecord[]>(),
@@ -107,9 +111,15 @@ export async function getTenantContext(): Promise<TenantContext | null> {
   }
 
   const branches = branchesRes.data ?? [];
+  const activeBranches = branches.filter((b) => b.is_active);
+  const cookieStore = await cookies();
+  const cookieBranchId = cookieStore.get(ACTIVE_BRANCH_COOKIE)?.value;
+
   const activeBranch =
-    branches.find((b) => b.id === activeMembership.default_branch_id) ??
-    branches.find((b) => b.is_primary) ??
+    activeBranches.find((b) => b.id === cookieBranchId) ??
+    activeBranches.find((b) => b.id === activeMembership.default_branch_id) ??
+    activeBranches.find((b) => b.is_primary) ??
+    activeBranches[0] ??
     branches[0] ??
     null;
 

@@ -2,8 +2,8 @@
 
 | Task | Module | Status | Tests | Notes |
 |------|--------|--------|-------|-------|
-| 01 | Foundation | Implemented | Partial | Code, migrations 0001–0004, typecheck, ESLint, 12 unit tests, and production build pass. Live DB migration apply & live Auth/RLS tests pending IPv4 Session Pooler URI and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. |
-| 02 | Onboarding | Pending | Pending | |
+| 01 | Foundation | Verified | Pass | Live Supabase migrations 0001–0004 confirmed active with anon RLS lockdown (`42501`), publishable key configured, 12 unit/schema tests, typecheck, ESLint, and production build pass. |
+| 02 | Onboarding | Implemented | Pass | 12-step resumable onboarding wizard, restaurant settings, logo upload (`0004b_onboarding_and_storage.sql`), multi-branch & operating hours manager, authorized branch selector, 20/20 unit tests, typecheck, ESLint, and production build pass. Apply `0004b_onboarding_and_storage.sql` in Supabase SQL Editor to activate Storage bucket for logo uploads. |
 | 03 | Products | Pending | Pending | |
 | 04 | Variants & Pricing | Pending | Pending | |
 | 05 | Tables | Pending | Pending | |

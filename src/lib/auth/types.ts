@@ -34,9 +34,17 @@ export interface OrganizationSettingsRecord {
   default_tax_rate: string;
   tax_inclusive: boolean;
   order_number_prefix: string;
+  order_number_format?: string;
   default_order_type: string;
   table_management_enabled: boolean;
+  receipt_header: string | null;
+  receipt_footer: string | null;
   receipt_paper_width_mm: number;
+  logo_url: string | null;
+  contact_email: string | null;
+  contact_phone: string | null;
+  address: string | null;
+  business_preferences?: Record<string, unknown>;
 }
 
 export interface BranchRecord {
@@ -44,11 +52,15 @@ export interface BranchRecord {
   organization_id: string;
   name: string;
   code: string;
+  address: string | null;
   city: string | null;
   country_code: string;
+  phone: string | null;
+  email: string | null;
   timezone: string;
   is_primary: boolean;
   is_active: boolean;
+  operating_hours: Record<string, unknown>;
 }
 
 export interface MembershipRecord {
