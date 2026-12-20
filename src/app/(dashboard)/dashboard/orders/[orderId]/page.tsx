@@ -4,10 +4,16 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { requireTenantContext } from '@/lib/auth/context';
+import { hasPermission } from '@/lib/auth/permissions';
 import { formatMoney } from '@/lib/validation/catalog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  OrderPaymentPanel,
+  type PaymentRow,
+  type RefundRow,
+} from '@/components/payments/order-payment-panel';
 
 export const metadata: Metadata = {
   title: 'Order Details',
@@ -45,33 +51,62 @@ export default async function OrderDetailPage({
   const tenant = await requireTenantContext();
   const supabase = await createClient();
 
-  const [orderRes, itemsRes, auditRes] = await Promise.all([
-    supabase
-      .from('orders')
-      .select('*')
-      .eq('id', orderId)
-      .eq('organization_id', tenant.organization.id)
-      .maybeSingle(),
-    supabase
-      .from('order_items')
-      .select(
-        'id, product_name, variant_name, modifiers_snapshot, quantity, unit_price, discount_amount, tax_rate, tax_amount, line_total, notes',
-      )
-      .eq('order_id', orderId)
-      .order('created_at', { ascending: true })
-      .returns<OrderItemRow[]>(),
-    supabase
-      .from('order_audit_logs')
-      .select('id, action, previous_status, new_status, reason, created_at')
-      .eq('order_id', orderId)
-      .order('created_at', { ascending: false })
-      .returns<OrderAuditRow[]>(),
-  ]);
+  const [orderRes, itemsRes, auditRes, paymentsRes, refundsRes, openSessionRes] =
+    await Promise.all([
+      supabase
+        .from('orders')
+        .select('*')
+        .eq('id', orderId)
+        .eq('organization_id', tenant.organization.id)
+        .maybeSingle(),
+      supabase
+        .from('order_items')
+        .select(
+          'id, product_name, variant_name, modifiers_snapshot, quantity, unit_price, discount_amount, tax_rate, tax_amount, line_total, notes',
+        )
+        .eq('order_id', orderId)
+        .order('created_at', { ascending: true })
+        .returns<OrderItemRow[]>(),
+      supabase
+        .from('order_audit_logs')
+        .select('id, action, previous_status, new_status, reason, created_at')
+        .eq('order_id', orderId)
+        .order('created_at', { ascending: false })
+        .returns<OrderAuditRow[]>(),
+      supabase
+        .from('payments')
+        .select(
+          'id, payment_method, custom_method_name, verification_mode, amount, tendered_amount, change_amount, reference_number, status, created_at',
+        )
+        .eq('order_id', orderId)
+        .order('created_at', { ascending: true })
+        .returns<PaymentRow[]>(),
+      supabase
+        .from('refunds')
+        .select('id, payment_id, amount, refund_method, reason, reference_number, created_at')
+        .eq('order_id', orderId)
+        .order('created_at', { ascending: true })
+        .returns<RefundRow[]>(),
+      tenant.activeBranch
+        ? supabase
+            .from('cash_sessions')
+            .select('id')
+            .eq('branch_id', tenant.activeBranch.id)
+            .eq('status', 'open')
+            .order('opened_at', { ascending: false })
+            .limit(1)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+    ]);
 
   const order = orderRes.data;
   if (!order) notFound();
 
   const sym = order.currency_symbol ?? 'Rs';
+  const subject = {
+    isOwner: tenant.membership.is_owner,
+    permissions: tenant.permissions,
+  };
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -99,6 +134,22 @@ export default async function OrderDetailPage({
           {order.is_held && <Badge variant="warning">Held</Badge>}
         </div>
       </div>
+
+      <OrderPaymentPanel
+        orderId={order.id}
+        orderStatus={order.status}
+        paymentStatus={order.payment_status ?? 'unpaid'}
+        grandTotal={String(order.grand_total)}
+        paidTotal={String(order.paid_total ?? '0.00')}
+        refundedTotal={String(order.refunded_total ?? '0.00')}
+        receiptNumber={order.receipt_number ?? null}
+        currencySymbol={sym}
+        payments={paymentsRes.data ?? []}
+        refunds={refundsRes.data ?? []}
+        openCashSessionId={openSessionRes.data?.id ?? null}
+        canRecordPayment={hasPermission(subject, 'payments.record')}
+        canRefund={hasPermission(subject, 'payments.refund')}
+      />
 
       <Card>
         <CardHeader>

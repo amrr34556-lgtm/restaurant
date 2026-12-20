@@ -2,13 +2,13 @@
 
 | Task | Module | Status | Tests | Notes |
 |------|--------|--------|-------|-------|
-| 01 | Foundation | Verified | Pass | Live Supabase migrations 0001–0004 confirmed active with anon RLS lockdown (`42501`), publishable key configured, 12 unit/schema tests, typecheck, ESLint, and production build pass. |
-| 02 | Onboarding | Implemented | Pass | 12-step resumable onboarding wizard, restaurant settings, logo upload (`0004b_onboarding_and_storage.sql`), multi-branch & operating hours manager, authorized branch selector, 8 tests pass. |
-| 03 | Products | Implemented | Pass | Categories, products (all 6 types), menus, branch availability, image uploads (`0005_categories_and_products.sql`), search/filters, safe delete, 6 tests pass. |
-| 04 | Variants & Pricing | Implemented | Pass | Decimal-safe BigInt pricing & tax engine, variants, required/optional modifier groups, inclusive/exclusive & branch-specific tax rates (`0006_variants_and_modifiers.sql`), `/dashboard/pricing` UI, 14 tests pass. |
-| 05 | Tables | Implemented | Pass | Dining areas, tables, reservations, immutable table history, optimistic concurrency & deadlock-free transfer/merge RPCs (`0007_tables_and_dining_areas.sql`), optional takeaway-only guard, 5 tests pass. |
-| 06 | POS | Implemented | Pass | Server-verified POS terminal, variant/modifier modal, idempotent atomic order RPC, per-branch order numbering, historical item snapshots, order history & detail audit trail (`0008_orders_and_order_items.sql`), 3 tests pass. |
-| 07 | Payments | Pending | Pending | |
+| 01 | Foundation | Verified | Pass | Migrations 0001–0004 live on Supabase, anon RLS lockdown confirmed, 12 unit/schema tests pass. |
+| 02 | Onboarding | Verified | Pass | Migration `0004b` live on Supabase, 12-step resumable wizard, settings, logo upload, branches & selector, 8 tests pass. |
+| 03 | Products | Verified | Pass | Migration `0005` live on Supabase, categories, products (6 types), menus, branch availability, images, 6 tests pass. |
+| 04 | Variants & Pricing | Verified | Pass | Migration `0006` live on Supabase, decimal-safe BigInt pricing & tax engine, variants, modifiers, branch tax rates, 14 tests pass. |
+| 05 | Tables | Verified | Pass | Migration `0007` live on Supabase, dining areas, tables, reservations, concurrency-safe transfer/merge RPCs, 5 tests pass. |
+| 06 | POS | Verified | Pass | Migration `0008` live on Supabase, server-verified POS terminal, idempotent atomic orders, snapshots, audit logs, 3 tests pass. |
+| 07 | Payments | Verified | Pass | Migrations `0009` & `0010` live on Supabase, immutable payments, split/partial payments, traceable refunds, cash register reconciliation, 58mm/80mm printable receipts, 4 tests pass. |
 | 08 | Kitchen | Pending | Pending | |
 | 09 | Inventory | Pending | Pending | |
 | 10 | Recipes | Pending | Pending | |
