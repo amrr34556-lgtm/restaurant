@@ -11,9 +11,9 @@
 | 07 | Payments | Verified | Pass | Migrations `0009` & `0010` live on Supabase, immutable payments, split/partial payments, traceable refunds, cash register reconciliation, 58mm/80mm printable receipts, 4 tests pass. |
 | 08 | Kitchen | Verified | Pass | Migration `0011` live on Supabase, idempotent station routing, auto-cancel sync, KDS→POS status sync, Supabase Realtime + 10s polling fallback, live delay timers, 4 tests pass. |
 | 09 | Inventory | Verified | Pass | Migration `0012` live on Supabase, validated unit conversions, immutable stock ledger, negative-stock policy guard, branch transfers, low-stock alerts, 5 tests pass. |
-| 10 | Recipes | Pending | Pending | |
-| 11 | Purchasing | Pending | Pending | |
-| 12 | Finance | Pending | Pending | |
+| 10 | Recipes | Verified | Pass | Migration `0013` live on Supabase, versioned recipes, decimal-safe costing with unit conversion, idempotent automatic order deduction, reversal policy, auditable wastage logs, 4 tests pass. |
+| 11 | Purchasing | Verified | Pass | Migration `0014` live on Supabase, suppliers, purchase orders, partial/complete receiving with damaged qty, goods-receipt stock linkage, reconciled supplier ledger, 4 tests pass. |
+| 12 | Finance | Verified | Pass | Migration `0014b` live on Supabase, expense approval workflow (`finance.approve`), financial transactions ledger, proper P&L separation (Net Sales, Tax Liability, COGS, Gross Profit, Net Profit Estimate), 4 tests pass. |
 | 13 | CRM | Pending | Pending | |
 | 14 | Online Ordering | Pending | Pending | |
 | 15 | Staff & Payroll | Pending | Pending | |

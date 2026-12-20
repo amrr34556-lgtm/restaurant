@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {
   Banknote,
+  BookOpen,
   Boxes,
   Building2,
   ChefHat,
@@ -15,8 +16,10 @@ import {
   Settings,
   ShieldCheck,
   ShoppingCart,
+  Truck,
   Utensils,
   UtensilsCrossed,
+  Wallet,
 } from 'lucide-react';
 import { requireTenantContext } from '@/lib/auth/context';
 import { logoutAction } from '@/app/auth/actions';
@@ -97,6 +100,27 @@ export default async function DashboardLayout({
             Inventory
           </Link>
           <Link
+            href="/dashboard/recipes"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <BookOpen className="h-4 w-4" />
+            Recipes & Wastage
+          </Link>
+          <Link
+            href="/dashboard/purchasing"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Truck className="h-4 w-4" />
+            Purchasing
+          </Link>
+          <Link
+            href="/dashboard/finance"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Wallet className="h-4 w-4" />
+            Finance
+          </Link>
+          <Link
             href="/dashboard/settings"
             className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
           >
@@ -152,8 +176,8 @@ export default async function DashboardLayout({
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
               <li className="flex items-center justify-between py-1">
-                <span>Recipes & Costing</span>
-                <Badge variant="secondary">Task 10</Badge>
+                <span>Customer CRM</span>
+                <Badge variant="secondary">Task 13</Badge>
               </li>
             </ul>
           </div>
