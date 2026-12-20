@@ -3,8 +3,8 @@
 | Task | Module | Status | Tests | Notes |
 |------|--------|--------|-------|-------|
 | 01 | Foundation | Verified | Pass | Live Supabase migrations 0001–0004 confirmed active with anon RLS lockdown (`42501`), publishable key configured, 12 unit/schema tests, typecheck, ESLint, and production build pass. |
-| 02 | Onboarding | Implemented | Pass | 12-step resumable onboarding wizard, restaurant settings, logo upload (`0004b_onboarding_and_storage.sql`), multi-branch & operating hours manager, authorized branch selector, 20/20 unit tests, typecheck, ESLint, and production build pass. Apply `0004b_onboarding_and_storage.sql` in Supabase SQL Editor to activate Storage bucket for logo uploads. |
-| 03 | Products | Pending | Pending | |
+| 02 | Onboarding | Implemented | Pass | 12-step resumable onboarding wizard, restaurant settings, logo upload (`0004b_onboarding_and_storage.sql`), multi-branch & operating hours manager, authorized branch selector, 8 tests pass. |
+| 03 | Products | Implemented | Pass | Categories, products (all 6 types), menus, branch availability, image uploads (`0005_categories_and_products.sql`), search/filters, safe delete, 6 tests pass. Apply `0005_categories_and_products.sql` in Supabase SQL Editor. |
 | 04 | Variants & Pricing | Pending | Pending | |
 | 05 | Tables | Pending | Pending | |
 | 06 | POS | Pending | Pending | |

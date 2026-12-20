@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import {
   Building2,
+  FolderTree,
   GitBranch,
   LayoutDashboard,
   LogOut,
+  Package,
   Settings,
   ShieldCheck,
+  Utensils,
   UtensilsCrossed,
 } from 'lucide-react';
 import { requireTenantContext } from '@/lib/auth/context';
@@ -65,6 +68,27 @@ export default async function DashboardLayout({
             <GitBranch className="h-4 w-4" />
             Branches
           </Link>
+          <Link
+            href="/dashboard/catalog"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Package className="h-4 w-4" />
+            Products
+          </Link>
+          <Link
+            href="/dashboard/catalog/categories"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <FolderTree className="h-4 w-4" />
+            Categories
+          </Link>
+          <Link
+            href="/dashboard/catalog/menus"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Utensils className="h-4 w-4" />
+            Menus
+          </Link>
 
           <div className="pt-4 px-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -72,8 +96,8 @@ export default async function DashboardLayout({
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
               <li className="flex items-center justify-between py-1">
-                <span>Catalog & Menu</span>
-                <Badge variant="secondary">Task 03</Badge>
+                <span>Variants & Pricing</span>
+                <Badge variant="secondary">Task 04</Badge>
               </li>
               <li className="flex items-center justify-between py-1">
                 <span>POS & Orders</span>
