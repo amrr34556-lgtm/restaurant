@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {
   Banknote,
   BarChart3,
+  Bell,
   BookOpen,
   Boxes,
   Building2,
@@ -9,6 +10,7 @@ import {
   CreditCard,
   FolderTree,
   GitBranch,
+  KeyRound,
   LayoutDashboard,
   LayoutGrid,
   LogOut,
@@ -217,15 +219,29 @@ export default async function DashboardLayout({
             <CreditCard className="h-4 w-4" />
             Billing &amp; Plans
           </Link>
+          <Link
+            href="/dashboard/licensing"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <KeyRound className="h-4 w-4" />
+            Lifetime Licensing
+          </Link>
+          <Link
+            href="/dashboard/notifications"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Bell className="h-4 w-4" />
+            Notifications
+          </Link>
 
           <div className="pt-4 px-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Upcoming Modules
+              Release Readiness
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
               <li className="flex items-center justify-between py-1">
-                <span>Lifetime Licensing</span>
-                <Badge variant="secondary">Task 19</Badge>
+                <span>Production Handover</span>
+                <Badge variant="secondary">Task 23</Badge>
               </li>
             </ul>
           </div>

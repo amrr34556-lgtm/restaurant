@@ -20,8 +20,8 @@
 | 16 | Reports | Verified | Pass | Server-side sales, product, payment, branch, COGS, and expense analytics (`/dashboard/reports`), formula-injection-safe CSV export (`/api/reports/export`), print view, 2 tests pass. |
 | 17 | Offline POS | Verified | Pass | Migration `0019` live on Supabase, PWA manifest & service worker, typed IndexedDB catalog/outbox, manual payment verification, idempotent `/api/pos/offline-sync` with conflict tracking, JSON recovery backup, 4 tests pass. |
 | 18 | Subscriptions | Verified | Pass | Migration `0020` live on Supabase, configurable Basic/Pro/Business/Enterprise plans, server-side module & limit entitlements, coupons, manual invoice verification, zero-deletion read-only expiry policy, 4 tests pass. |
-| 19 | Lifetime Licensing | Pending | Pending | |
-| 20 | Super Admin | Pending | Pending | |
-| 21 | Integrations | Pending | Pending | |
-| 22 | Audit | Pending | Pending | |
-| 23 | Deployment | Pending | Pending | |
+| 19 | Lifetime Licensing | Verified | Pass | Migration `0021` live on Supabase, Ed25519 server-only signing & public-key verification, Local/Hybrid/Cloud tiers, device binding & transfers, `/api/licenses/verify`, `/dashboard/licensing`, 3 tests pass. |
+| 20 | Super Admin | Verified | Pass | Migration `0022` live on Supabase, strict `platform_admins` RBAC (`super_admin`, `billing_admin`, `support_agent`), `/admin` control panel, immutable `platform_audit_logs`, tenant financial isolation, 2 tests pass. |
+| 21 | Integrations | Verified | Pass | Migration `0023` live on Supabase, in-app operational alerts & live scanner, honest provider adapter status (Email/SMS/WhatsApp/Order & Billing payments), HMAC-SHA256 webhooks, `/dashboard/notifications`, 3 tests pass. |
+| 22 | Audit | Verified | Pass | Automated security, RLS, secret-hygiene, XSS, and money-type invariant audit (`tests/audit-invariants.test.ts` + `FINAL_AUDIT.md`, `SECURITY_AUDIT.md`, `PERFORMANCE_AUDIT.md`, `KNOWN_LIMITATIONS.md`), 4 tests pass. |
+| 23 | Deployment | Verified | Pass | Updated `.env.example`, added `vercel.json` security/SW headers, created all 8 operational & role guides (`DEPLOYMENT_GUIDE`, `BACKUP_RESTORE`, `USER/OWNER/CASHIER/KITCHEN/ADMIN_GUIDE`, `RELEASE_CHECKLIST`) with honest pre-launch blockers. |
