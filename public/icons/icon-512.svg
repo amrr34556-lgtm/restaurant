@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#ea580c"/>
+  <text x="256" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="210" font-weight="800" fill="#ffffff" text-anchor="middle">RX</text>
+  <text x="256" y="396" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="600" fill="#ffedd5" text-anchor="middle">RESTORAX POS</text>
+</svg>

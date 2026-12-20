@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   },
   description:
     'Commercial multi-tenant Restaurant POS, ERP, and SaaS platform built for restaurants, cafes, fast food, bakeries, cloud kitchens, and restaurant chains.',
+  manifest: '/manifest.webmanifest',
 };
 
 export default function RootLayout({

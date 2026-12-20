@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import {
   Banknote,
+  BarChart3,
   BookOpen,
   Boxes,
   Building2,
   ChefHat,
+  CreditCard,
   FolderTree,
   GitBranch,
   LayoutDashboard,
@@ -12,14 +14,18 @@ import {
   LogOut,
   Package,
   Percent,
+  QrCode,
   ReceiptText,
   Settings,
   ShieldCheck,
   ShoppingCart,
   Truck,
+  UserCheck,
+  Users,
   Utensils,
   UtensilsCrossed,
   Wallet,
+  WifiOff,
 } from 'lucide-react';
 import { requireTenantContext } from '@/lib/auth/context';
 import { logoutAction } from '@/app/auth/actions';
@@ -121,6 +127,20 @@ export default async function DashboardLayout({
             Finance
           </Link>
           <Link
+            href="/dashboard/crm"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <Users className="h-4 w-4" />
+            Customers
+          </Link>
+          <Link
+            href="/dashboard/delivery"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <QrCode className="h-4 w-4" />
+            QR &amp; Delivery
+          </Link>
+          <Link
             href="/dashboard/settings"
             className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
           >
@@ -169,6 +189,34 @@ export default async function DashboardLayout({
             <LayoutGrid className="h-4 w-4" />
             Tables
           </Link>
+          <Link
+            href="/dashboard/staff"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <UserCheck className="h-4 w-4" />
+            Staff &amp; Payroll
+          </Link>
+          <Link
+            href="/dashboard/reports"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <BarChart3 className="h-4 w-4" />
+            Reports
+          </Link>
+          <Link
+            href="/dashboard/offline-pos"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <WifiOff className="h-4 w-4" />
+            Offline POS
+          </Link>
+          <Link
+            href="/dashboard/billing"
+            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-orange-50 hover:text-orange-700"
+          >
+            <CreditCard className="h-4 w-4" />
+            Billing &amp; Plans
+          </Link>
 
           <div className="pt-4 px-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -176,8 +224,8 @@ export default async function DashboardLayout({
             </p>
             <ul className="mt-2 space-y-1.5 text-xs text-slate-500">
               <li className="flex items-center justify-between py-1">
-                <span>Customer CRM</span>
-                <Badge variant="secondary">Task 13</Badge>
+                <span>Lifetime Licensing</span>
+                <Badge variant="secondary">Task 19</Badge>
               </li>
             </ul>
           </div>

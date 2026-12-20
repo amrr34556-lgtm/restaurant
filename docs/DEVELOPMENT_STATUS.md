@@ -13,13 +13,13 @@
 | 09 | Inventory | Verified | Pass | Migration `0012` live on Supabase, validated unit conversions, immutable stock ledger, negative-stock policy guard, branch transfers, low-stock alerts, 5 tests pass. |
 | 10 | Recipes | Verified | Pass | Migration `0013` live on Supabase, versioned recipes, decimal-safe costing with unit conversion, idempotent automatic order deduction, reversal policy, auditable wastage logs, 4 tests pass. |
 | 11 | Purchasing | Verified | Pass | Migration `0014` live on Supabase, suppliers, purchase orders, partial/complete receiving with damaged qty, goods-receipt stock linkage, reconciled supplier ledger, 4 tests pass. |
-| 12 | Finance | Verified | Pass | Migration `0014b` live on Supabase, expense approval workflow (`finance.approve`), financial transactions ledger, proper P&L separation (Net Sales, Tax Liability, COGS, Gross Profit, Net Profit Estimate), 4 tests pass. |
-| 13 | CRM | Pending | Pending | |
-| 14 | Online Ordering | Pending | Pending | |
-| 15 | Staff & Payroll | Pending | Pending | |
-| 16 | Reports | Pending | Pending | |
-| 17 | Offline POS | Pending | Pending | |
-| 18 | Subscriptions | Pending | Pending | |
+| 12 | Finance | Verified | Pass | Migration `0014b` live on Supabase, expense approval workflow (`finance.approve`), financial transactions ledger, proper P&L separation, 4 tests pass. |
+| 13 | CRM | Verified | Pass | Migration `0015` live on Supabase, customer profiles, guest checkout support, immutable anti-double-spend loyalty ledger, rules & feedback, 4 tests pass. |
+| 14 | Online Ordering | Verified | Pass | Migration `0017` live on Supabase, public QR menu (`/menu/[orgSlug]`), server-verified guest checkout into POS/KDS, order tracking (`/track/[token]`), delivery zones, driver dispatch, HMAC webhook adapter, 5 tests pass. |
+| 15 | Staff & Payroll | Verified | Pass | Migration `0018` live on Supabase, employees, shifts, attendance check-in/out & late tracking, decimal-safe payroll runs with `payroll.manage` RLS, 6 tests pass. |
+| 16 | Reports | Verified | Pass | Server-side sales, product, payment, branch, COGS, and expense analytics (`/dashboard/reports`), formula-injection-safe CSV export (`/api/reports/export`), print view, 2 tests pass. |
+| 17 | Offline POS | Verified | Pass | Migration `0019` live on Supabase, PWA manifest & service worker, typed IndexedDB catalog/outbox, manual payment verification, idempotent `/api/pos/offline-sync` with conflict tracking, JSON recovery backup, 4 tests pass. |
+| 18 | Subscriptions | Verified | Pass | Migration `0020` live on Supabase, configurable Basic/Pro/Business/Enterprise plans, server-side module & limit entitlements, coupons, manual invoice verification, zero-deletion read-only expiry policy, 4 tests pass. |
 | 19 | Lifetime Licensing | Pending | Pending | |
 | 20 | Super Admin | Pending | Pending | |
 | 21 | Integrations | Pending | Pending | |
